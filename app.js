@@ -132,6 +132,25 @@
     mostrar((location.hash || '#mapa').replace('#', ''));
   }
 
+  // --- el comparativo tiene que entrar entero: si no, se comprimen las filas ---
+  function ajustarFilas() {
+    var sc = document.querySelector('.table-scroll');
+    if (!sc || !sc.clientHeight) return;
+    var r = document.documentElement;
+    var pasos = [4, 3, 2, 1, 0];
+    for (var i = 0; i < pasos.length; i++) {
+      r.style.setProperty('--fila-y', pasos[i] + 'px');
+      if (sc.scrollHeight <= sc.clientHeight + 1) return;   // ya entra
+    }
+    // ni al mínimo entra: se deja el scroll, que es lo honesto
+  }
+
+  var reloj;
+  function ajustarLuego() { clearTimeout(reloj); reloj = setTimeout(ajustarFilas, 60); }
+  window.addEventListener('resize', ajustarLuego);
+  A.alCambiar(ajustarLuego);
+  setTimeout(ajustarFilas, 300);
+
   creditos();
   fichaInforme();
   tarjetas();

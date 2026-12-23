@@ -1519,7 +1519,7 @@ body.sobre-satelital .map-note {
 /* últimos milímetros para que la novena fila entre en pantalla */
 .panel-head { padding: 9px 16px 7px; }
 .tbl th { padding: 5px 10px; }
-.tbl td { padding: 4px 9px; }
+.tbl td { padding: var(--fila-y, 4px) 9px; }
 .evo-txt { line-height: 1.25; }
 .panel-pie { padding: 6px 16px 7px; }
 .panel-pie .footnote { font-size: 10.5px; }
@@ -1543,3 +1543,6 @@ body.sobre-satelital .map-note {
 }
 
 .tbl td .abrir:hover { color: var(--ink); }
+
+/* el alto de fila lo ajusta ajustarFilas() en app.js */
+:root { --fila-y: 4px; }
