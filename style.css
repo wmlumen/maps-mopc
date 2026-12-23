@@ -1581,3 +1581,50 @@ body.sobre-satelital .map-note {
 
 /* el comparativo gana el alto que dejaron las tarjetas */
 .cuerpo { padding-top: 0; }
+
+/* ======================================================================
+   Tarjetas sobre el mapa: compactas, número grande arriba y referencia
+   chica debajo, la fila centrada.
+   ====================================================================== */
+.map-wrap .tarjetas {
+  left: 56px;
+  right: 14px;
+  justify-content: center;
+  gap: 5px;
+}
+
+.map-wrap .tj {
+  flex: 0 0 auto;        /* se achica al contenido, no se estira */
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 4px 11px 5px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.map-wrap .tj-n {
+  font-size: 22px;
+  line-height: 1.05;
+  letter-spacing: -.01em;
+}
+
+.map-wrap .tj-t {
+  font-size: 8.5px;
+  line-height: 1.2;
+  letter-spacing: .07em;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+
+/* el contenedor no pinta nada: las que flotan son las tarjetas */
+.map-wrap .tarjetas {
+  background: none;
+  border-bottom: 0;
+  overflow: visible;
+}
+
+/* márgenes simétricos: así el centro de la fila es el centro del mapa
+   y sigue despejando los botones de zoom */
+.map-wrap .tarjetas { left: 56px; right: 56px; }
