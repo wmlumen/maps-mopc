@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semáforo de corredores viales</title>
+<meta name="claude:search" content="Visor del estado de los corredores viales de Paraguay durante la emergencia por lluvias e inundaciones. Tiene tres vistas: un mapa con leyenda flotante y semáforo de criticidad de cuatro niveles, una tabla con todos los datos y un administrador para agregar o editar rutas, cargar geometría y sumar fechas al comparativo. Exporta KML, GeoJSON y CSV para Google My Maps o QGIS. Es un tablero de situación vial, parecido a un mapa de cortes de ruta de una oficina de emergencias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="membrete">
+  <div class="membrete-ident">
+    <img class="membrete-logo" src="mopc.webp"
+         alt="Ministerio de Obras Públicas y Comunicaciones · Paraguay">
+    <p class="membrete-txt">
+      <span class="membrete-l1">Gabinete del Viceministerio de Obras Públicas y Comunicaciones</span>
+      <span class="membrete-l2">Dirección de Planificación Vial</span>
+      <a class="membrete-sitio" id="membrete-sitio" href="https://www.mopc.gov.py/"
+         target="_blank" rel="noopener noreferrer">mopc.gov.py</a>
+    </p>
+  </div>
+
+  <dl class="ficha" id="ficha-informe">
+    <div><dt>Documento</dt><dd id="ficha-doc">—</dd></div>
+    <div><dt>Corte</dt><dd id="ficha-corte">—</dd></div>
+    <div><dt>Compara</dt><dd id="ficha-comp">—</dd></div>
+    <div><dt>Alcance</dt><dd id="ficha-alc">—</dd></div>
+  </dl>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Semáforo de corredores viales</h1>
+    <p class="sub">Paraguay · emergencia por lluvias e inundaciones</p>
+  </div>
+
+  <nav class="vistas" aria-label="Vistas">
+    <a class="vista-btn" href="#mapa" data-vista="mapa">Mapa</a>
+    <a class="vista-btn" href="#tabla" data-vista="tabla">Tabla</a>
+  </nav>
+
+  <div class="controls">
+    <div class="seg" id="seg-fechas" role="group" aria-label="Fecha del reporte"></div>
+    <button type="button" id="btn-encuadrar" class="ghost-btn">Encuadrar</button>
+  </div>
+</header>
+
+<div class="tarjetas" id="tarjetas" aria-label="Resumen del comparativo"></div>
+
+<main class="cuerpo">
+
+  <!-- ------------------------------- MAPA ------------------------------- -->
+  <section class="panel-vista layout" id="v-mapa">
+    <div class="map-wrap">
+      <div id="map" role="application" aria-label="Mapa de corredores viales de Paraguay"></div>
+
+      <div class="legend" id="legend">
+        <h2>Semáforo</h2>
+        <div id="legend-rows"></div>
+        <p class="legend-foot" id="legend-foot"></p>
+        <div class="fondo-sel" id="fondo-sel" role="group" aria-label="Fondo del mapa"></div>
+        <p class="aviso-fondo" id="aviso-fondo" hidden></p>
+      </div>
+
+      <p class="map-note" id="map-note"></p>
+    </div>
+
+    <aside class="panel">
+      <div class="panel-head">
+        <h2>Comparativo de criticidad</h2>
+        <p class="panel-sub" id="panel-sub"></p>
+      </div>
+      <div class="table-scroll">
+        <table class="tbl">
+          <colgroup id="cols-lateral"></colgroup>
+          <thead><tr id="cab-lateral"></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <footer class="panel-pie">
+        <p class="footnote">
+          Los estados con <span class="ast">*</span> son referenciales: el informe de ese día
+          no detallaba ese corredor.
+        </p>
+        <details class="fuentes">
+          <summary>Fuentes y créditos</summary>
+          <p class="credito" id="credito"></p>
+        </details>
+      </footer>
+    </aside>
+  </section>
+
+  <!-- ------------------------------- TABLA ------------------------------ -->
+  <section class="panel-vista vista-doc" id="v-tabla" hidden>
+    <div class="doc">
+      <div class="doc-head">
+        <div>
+          <h2>Todos los datos</h2>
+          <p class="doc-sub" id="tabla-sub"></p>
+        </div>
+        <div class="doc-acciones">
+          <button type="button" class="ghost-btn" data-copiar="csv">Copiar CSV</button>
+          <button type="button" class="ghost-btn" data-copiar="geojson">Copiar GeoJSON</button>
+          <button type="button" class="ghost-btn" data-copiar="kml">Copiar KML</button>
+        </div>
+      </div>
+
+      <div class="tabla-ancha">
+        <table class="grid" id="grid">
+          <thead><tr id="grid-cab"></tr></thead>
+          <tbody id="grid-cuerpo"></tbody>
+        </table>
+      </div>
+
+      <h3 class="doc-h3">Pasos fronterizos ubicados</h3>
+      <p class="doc-sub" id="pasos-sub"></p>
+      <div class="tabla-ancha">
+        <table class="grid" id="grid-pasos">
+          <thead>
+            <tr>
+              <th scope="col">Paso</th>
+              <th scope="col">Pertenece a</th>
+              <th scope="col">Situación</th>
+              <th scope="col" class="num">Latitud</th>
+              <th scope="col" class="num">Longitud</th>
+            </tr>
+          </thead>
+          <tbody id="pasos-cuerpo"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------- ADMINISTRAR -------------------------- -->
+  <section class="panel-vista vista-doc" id="v-admin" hidden>
+    <div class="doc">
+      <div class="doc-head">
+        <div>
+          <h2>Administrar</h2>
+          <p class="doc-sub" id="admin-sub">Comprobando la conexión con la base…</p>
+        </div>
+      </div>
+
+      <p class="aviso" id="admin-aviso" hidden></p>
+
+      <div class="admin-cols">
+
+        <section class="caja">
+          <h3>Corredores</h3>
+          <ul class="lista" id="admin-lista"></ul>
+          <button type="button" class="btn" id="btn-nuevo">Agregar corredor</button>
+      <button type="button" class="btn-chico" id="btn-ver-todos">Ocultar todos del mapa</button>
+        </section>
+
+        <section class="caja">
+          <h3 id="form-titulo">Editar corredor</h3>
+          <form id="form-corredor" autocomplete="off">
+            <div class="campo">
+              <label for="f-id">Identificador</label>
+              <input id="f-id" name="f-id" type="text" required pattern="[A-Za-z0-9_-]+"
+                     placeholder="PY08">
+              <small>Letras, números, guion y guion bajo. No se puede cambiar después.</small>
+            </div>
+            <div class="campo">
+              <label for="f-nombre">Nombre</label>
+              <input id="f-nombre" name="f-nombre" type="text" required placeholder="PY08 – San Pedro">
+            </div>
+            <div class="campo">
+              <label for="f-zona">Zona</label>
+              <input id="f-zona" name="f-zona" type="text" placeholder="San Pedro">
+            </div>
+            <div class="campo">
+              <label for="f-nota">Nota de evolución</label>
+              <textarea id="f-nota" name="f-nota" rows="2"
+                        placeholder="Reparaciones avanzadas, próxima apertura."></textarea>
+            </div>
+
+            <fieldset class="campo">
+              <legend>Estado por fecha</legend>
+              <div id="f-estados" class="estados-grid"></div>
+            </fieldset>
+
+            <div class="campo">
+              <label for="f-enlace">Enlace del MOPC</label>
+              <input type="text" id="f-enlace" inputmode="url" placeholder="https://mopc.gov.py/...">
+              <small>La nota o el informe oficial. Aparece en la ficha del mapa.</small>
+            </div>
+
+            <div class="campo">
+              <label for="f-foto">Foto (dirección web)</label>
+              <input type="text" id="f-foto" inputmode="url" placeholder="https://....jpg">
+              <small>Dirección de una imagen ya publicada. No se suben archivos.</small>
+            </div>
+
+            <div class="campo">
+              <label for="f-geom">Geometría</label>
+              <textarea id="f-geom" name="f-geom" rows="4"
+                        placeholder="Pegá GeoJSON, KML, o una coordenada por línea: -25.2637, -57.5759"></textarea>
+              <small id="geom-resumen">Sin geometría cargada.</small>
+              <div class="fila-botones">
+                <input type="file" id="f-archivo" accept=".geojson,.json,.kml,.txt" class="archivo">
+                <label class="btn-chico" for="f-archivo">Subir archivo</label>
+                <button type="button" class="btn-chico" id="btn-leer-geom">Leer lo pegado</button>
+                <button type="button" class="btn-chico" id="btn-borrar-geom">Quitar geometría</button>
+              </div>
+            </div>
+
+            <div class="fila-botones fin">
+              <button type="submit" class="btn primario" id="btn-guardar">Guardar</button>
+              <button type="button" class="btn" id="btn-cancelar">Cancelar</button>
+              <button type="button" class="btn peligro" id="btn-borrar">Eliminar</button>
+            </div>
+            <p class="estado-form" id="estado-form" role="status"></p>
+          </form>
+        </section>
+
+        <section class="caja">
+          <h3>Fechas del comparativo</h3>
+          <ul class="lista" id="admin-fechas"></ul>
+          <form id="form-fecha" class="fila-botones" autocomplete="off">
+            <input id="f-fecha-nueva" name="f-fecha-nueva" type="date" required>
+            <button type="submit" class="btn">Agregar fecha</button>
+          </form>
+          <small>Al agregar una fecha, todos los corredores arrancan con el estado del día anterior.</small>
+        </section>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="fondos.js"></script>
+<script src="estado.js"></script>
+<script src="exportar.js"></script>
+<script src="mapa.js"></script>
+<script src="tabla.js"></script>
+<script src="admin.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
