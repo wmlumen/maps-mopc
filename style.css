@@ -1628,3 +1628,65 @@ body.sobre-satelital .map-note {
 /* márgenes simétricos: así el centro de la fila es el centro del mapa
    y sigue despejando los botones de zoom */
 .map-wrap .tarjetas { left: 56px; right: 56px; }
+
+/* ======================================================================
+   El comparativo se puede ocultar para dejarle todo el ancho al mapa.
+   ====================================================================== */
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.panel-tit { min-width: 0; }
+
+.panel-cerrar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: -1px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.panel-cerrar:hover { color: var(--ink); border-color: var(--ink-3); }
+
+/* con el comparativo oculto, el mapa ocupa todo */
+body.sin-panel .layout { grid-template-columns: minmax(0, 1fr); }
+body.sin-panel .panel { display: none; }
+body.sin-panel .map-wrap { border-right: 0; }
+
+.panel-abrir {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 1px 3px rgba(12, 22, 28, .14);
+  color: var(--ink-2);
+  font: 600 11px/1 var(--font-display);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.panel-abrir:hover { color: var(--ink); border-color: var(--ink-3); }
+.panel-abrir[hidden] { display: none; }
+
+/* el botón ocupa el rincón donde iban las tarjetas: se corren a la izquierda */
+body.sin-panel .map-wrap .tarjetas { right: 160px; }

@@ -132,6 +132,28 @@
     mostrar((location.hash || '#mapa').replace('#', ''));
   }
 
+  // --- mostrar u ocultar el comparativo ---
+  function verPanel(ver) {
+    document.body.classList.toggle('sin-panel', !ver);
+    var cerrar = document.getElementById('btn-panel-cerrar');
+    var abrir = document.getElementById('btn-panel-abrir');
+    if (cerrar) cerrar.setAttribute('aria-expanded', ver ? 'true' : 'false');
+    if (abrir) {
+      abrir.hidden = ver;
+      abrir.setAttribute('aria-expanded', ver ? 'true' : 'false');
+    }
+    // Leaflet necesita que le avisen que cambió el ancho del contenedor
+    if (iniciada.mapa) window.MAPA.medir();
+    ajustarLuego();
+  }
+
+  (function () {
+    var cerrar = document.getElementById('btn-panel-cerrar');
+    var abrir = document.getElementById('btn-panel-abrir');
+    if (cerrar) cerrar.addEventListener('click', function () { verPanel(false); });
+    if (abrir) abrir.addEventListener('click', function () { verPanel(true); });
+  })();
+
   // --- el comparativo tiene que entrar entero: si no, se comprimen las filas ---
   function ajustarFilas() {
     var sc = document.querySelector('.table-scroll');
