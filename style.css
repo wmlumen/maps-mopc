@@ -1546,3 +1546,38 @@ body.sobre-satelital .map-note {
 
 /* el alto de fila lo ajusta ajustarFilas() en app.js */
 :root { --fila-y: 4px; }
+
+/* ======================================================================
+   Las tarjetas flotan sobre el mapa: así el alto que ocupaban queda
+   para el comparativo de la derecha.
+   ====================================================================== */
+.map-wrap .tarjetas {
+  position: absolute;
+  top: 12px;
+  left: 56px;            /* despeja los botones de zoom */
+  right: 14px;
+  z-index: 500;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;  /* el mapa sigue arrastrable entre las tarjetas */
+}
+
+.map-wrap .tj {
+  pointer-events: auto;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 3px rgba(12, 22, 28, .14);
+}
+
+/* la nota de fuentes baja, para no chocar con las tarjetas */
+.map-note {
+  top: auto;
+  bottom: 30px;
+  max-width: 44%;
+}
+
+/* el comparativo gana el alto que dejaron las tarjetas */
+.cuerpo { padding-top: 0; }
