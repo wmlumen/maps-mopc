@@ -68,27 +68,19 @@
     return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : (iso || '—');
   }
 
-  // Tarjetas compactas: un conteo por estado, más kilómetros y pasos afectados.
+  // Tarjetas compactas: un conteo por cada estado del semáforo.
   function tarjetas() {
     var cont = document.getElementById('tarjetas');
-    var cuenta = {}, km = 0, pasos = 0, conGeo = 0;
+    var cuenta = {};
 
     A.viales().forEach(function (c) {
       var e = A.estadoDe(c);
       cuenta[e] = (cuenta[e] || 0) + 1;
-      if ((e === 'critico' || e === 'alto') && c.km) km += c.km;
-      if (A.tieneGeo(c)) conGeo++;
-      (c.puntos || []).forEach(function (pt) {
-        if (pt[3] === 'cerrado' || pt[3] === 'clausurado' || pt[3] === 'balsa') pasos++;
-      });
     });
 
     var fichas = ORDEN.map(function (k) {
       return { k: k, n: cuenta[k] || 0, t: S.estados[k].nombre, cls: 'tj--' + k };
-    }).concat([
-      { k: 'km', n: Math.round(km), t: 'km comprometidos', cls: 'tj--dato' },
-      { k: 'pasos', n: pasos, t: 'pasos sin servicio', cls: 'tj--dato' }
-    ]);
+    });
 
     cont.innerHTML = fichas.map(function (f) {
       var apagada = f.n === 0 ? ' es-cero' : '';

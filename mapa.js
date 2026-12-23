@@ -57,8 +57,6 @@ window.MAPA = (function () {
     capaCiudades = L.layerGroup().addTo(map);
     capaRotulos  = L.layerGroup().addTo(map);
 
-    fondoHidro();
-    fondoCaminos();
     fondoSatelital();
 
     S.deptos.forEach(function (d) {
@@ -264,8 +262,6 @@ window.MAPA = (function () {
     Object.keys(TESELAS).forEach(function (k) {
       alternar(TESELAS[k].capa, S.fondo === k);
     });
-    alternar(capaRios, cap.rios);
-    alternar(capaCaminos, cap.caminos);
     var t = TESELAS[S.fondo];
     document.body.classList.toggle('sobre-satelital', S.fondo === 'satelital' && !t.falla);
     notaMapa();
@@ -382,36 +378,12 @@ window.MAPA = (function () {
       return d.r.map(function (a) { return trazo(a, 3) + 'Z'; }).join('');
     }).join('');
 
-    // la miniatura refleja lo que está prendido, para que se vea qué cambia
-    var encima = '', F = window.FONDOS;
-    if (F && S.capas.caminos) {
-      encima += '<path class="mini-cam" d="' +
-        F.caminos.map(function (r) {
-          return r.t.map(function (t) { return trazo(t, 1); }).join('');
-        }).join('') + '"/>';
-    }
-    if (F && S.capas.rios) {
-      encima += '<path class="mini-rio" d="' +
-        F.rios.filter(function (r) { return r.z === 1; }).map(function (r) {
-          return r.t.map(function (t) { return trazo(t, 2); }).join('');
-        }).join('') + '"/>';
-    }
-
-    // sobre callejero y humanitario la miniatura insinúa su trama de calles
-    var trama = '';
-    if (tipo !== 'satelital') {
-      trama = '<path class="mini-trama" d="' +
-        (window.FONDOS ? window.FONDOS.caminos.map(function (r) {
-          return r.t.map(function (t) { return trazo(t, 1); }).join('');
-        }).join('') : '') + '"/>';
-    }
-
     return '<svg class="mini mini--' + tipo + '" viewBox="0 0 ' + MINI_W + ' ' + MINI_H +
       '" aria-hidden="true">' +
       (tipo === 'satelital' ? '<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1">' +
         '<stop offset="0" stop-color="#5c6b3f"/><stop offset=".5" stop-color="#3f5430"/>' +
         '<stop offset="1" stop-color="#6b6340"/></linearGradient></defs>' : '') +
-      '<path class="mini-tierra" d="' + tierra + '"/>' + trama + encima + '</svg>';
+      '<path class="mini-tierra" d="' + tierra + '"/></svg>';
   }
 
   function selectorFondo() {
@@ -554,38 +526,7 @@ window.MAPA = (function () {
   }
 
   var rotulos = [];   // { m, pri, minZ, cid, idx }
-  var capaRotulos, capaRios, capaCaminos;
-
-  // --- hidrografía: viene de fondos.js, en dos niveles de importancia ---
-  function fondoHidro() {
-    capaRios = L.layerGroup();
-    var F = window.FONDOS;
-    if (!F || !F.rios) return;
-    F.rios.forEach(function (r) {
-      r.t.forEach(function (tr) {
-        L.polyline(tr, {
-          pane: 'fondo', className: 'rio rio--n' + r.z, interactive: false,
-          weight: r.z === 1 ? 2.6 : 1.5
-        }).addTo(capaRios);
-      });
-      // el rótulo va a mitad del tramo más largo
-      var mayor = r.t.slice().sort(function (a, b) { return b.length - a.length; })[0];
-      if (mayor) rotular(mayor[Math.floor(mayor.length / 2)], r.n,
-                         'rot--rio', r.z === 1 ? 4 : 5, r.z === 1 ? 6 : 8, null, null);
-    });
-  }
-
-  function fondoCaminos() {
-    capaCaminos = L.layerGroup();
-    var F = window.FONDOS;
-    if (!F || !F.caminos) return;
-    F.caminos.forEach(function (r) {
-      r.t.forEach(function (tr) {
-        L.polyline(tr, { pane: 'fondo', className: 'camino', interactive: false, weight: 1.6 })
-          .addTo(capaCaminos);
-      });
-    });
-  }
+  var capaRotulos;
 
   // El fondo satelital son imágenes externas: dentro de claude.ai la política
   // de seguridad las bloquea, así que avisamos en vez de dejar el mapa en gris.
@@ -716,8 +657,7 @@ window.MAPA = (function () {
   }
 
   function visibleRot(r) {
-    if (!r.cid) return S.capas.rotulos && (r.pri >= 4 ? (S.capas.rios || r.pri > 5)
-                                                     : S.capas.ciudades);
+    if (!r.cid) return S.capas.rotulos && S.capas.ciudades;
     if (!A.visible(A.porId(r.cid))) return false;     // corredor apagado
     if (r.idx === null) return S.capas.marcas;        // nombre de corredor
     return S.capas.pasos && A.visiblePt(r.cid, r.idx);

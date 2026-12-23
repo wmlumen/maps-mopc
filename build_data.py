@@ -52,35 +52,35 @@ CORREDORES = [
     # 'e' lleva un estado por fecha, en el orden de FECHAS; 'ref' marca las
     # fechas cuyo informe no detallaba ese corredor y se arrastra el anterior.
     dict(id='D032',   nombre='D032 – Liberación–Choré',   zona='San Pedro',
-         e=['critico', 'habilitado', 'habilitado'], ref=[],
-         nota='Camino auxiliar sobre el arroyo Mbói en uso.', partes=['L1P0']),
+         e=['critico', 'habilitado'], ref=[],
+         nota='Paso auxiliar habilitado hoy.', partes=['L1P0']),
     dict(id='D068',   nombre='D068 – San Antonio',        zona='Central',
-         e=['alto', 'habilitado', 'habilitado'], ref=[1],
-         nota='Puente sobre el arroyo Guasú reparado y habilitado.', partes=[], osm='d068',
+         e=['alto', 'habilitado'], ref=[],
+         nota='Puente Guasú totalmente habilitado.', partes=[], osm='d068',
          puntos=[('Puente sobre el arroyo Guasú', -25.4051, -57.5720, 'puente_ok')]),
     dict(id='PY08',   nombre='PY08 – San Pedro',          zona='San Pedro',
-         e=['critico', 'alto', 'precaucion'], ref=[],
-         nota='Paso sobre el río Jejuí rehabilitado en condiciones provisorias.',
+         e=['critico', 'alto'], ref=[],
+         nota='Reparaciones avanzadas, próxima apertura.',
          partes=['L0P0']),
     dict(id='PY05',   nombre='PY05 – Yby Yaú',            zona='Concepción / Amambay',
-         e=['critico', 'alto', 'alto'], ref=[0, 2],
-         nota="Paso auxiliar sobre el arroyo Ñe'ã: un carril alternado.", partes=['L4P0']),
+         e=['critico', 'alto'], ref=[0],
+         nota='Avances en construcción de paso auxiliar.', partes=['L4P0']),
     dict(id='PY22',   nombre='PY22 – Concepción',         zona='Concepción',
-         e=['critico', 'critico', 'critico'], ref=[1, 2],
+         e=['critico', 'critico'], ref=[],
          nota='Persisten cierres y restricciones.', partes=['L2P1', 'L2P2', 'L2P0']),
     dict(id='PY04',   nombre='PY04 – Ñeembucú',           zona='Ñeembucú',
-         e=['critico', 'critico', 'critico'], ref=[0, 1, 2],
+         e=['critico', 'critico'], ref=[0],
          nota='Cortes controlados por inundaciones.', partes=['L3P0', 'L3P1']),
     dict(id='FALCON', nombre='Puerto Falcón–Clorinda',    zona='Pdte. Hayes / frontera AR',
-         e=['critico', 'critico', 'critico'], ref=[],
-         nota='Cerrado desde el 21/12 a las 00:00, sin fecha de reapertura.', partes=[],
+         e=['critico', 'critico'], ref=[],
+         nota='Continúa cerrado, sin fecha de reapertura.', partes=[],
          puntos=[('Puente Internacional San Ignacio de Loyola', -25.2643, -57.7243, 'cerrado')]),
     dict(id='ARG',    nombre='Otros pasos con Argentina', zona='Frontera AR',
-         e=['critico', 'critico', 'critico'], ref=[1, 2],
+         e=['critico', 'critico'], ref=[],
          nota='Sin habilitaciones reportadas.', partes=[], puntos=PASOS_AR,
          alterna=('Encarnación – Posadas (desvío recomendado)', -27.3683, -55.8595)),
     dict(id='ASU',    nombre='Accesos de Asunción',       zona='Asunción / Central',
-         e=['alto', 'alto', 'alto'], ref=[0, 1, 2],
+         e=['alto', 'alto'], ref=[0],
          nota='Persisten desvíos y restricciones.', partes=[],
          area=(-25.2900, -57.5400, 22)),
 ]
@@ -146,7 +146,6 @@ CIUDADES = [
 FECHAS = [
     {'id': '2026-12-21', 'etiqueta': '21/12'},
     {'id': '2026-12-22', 'etiqueta': '22/12'},
-    {'id': '2026-12-23', 'etiqueta': '23/12'},
 ]
 
 ESTADOS = {
@@ -156,14 +155,12 @@ ESTADOS = {
     'habilitado': {'nombre': 'Habilitado', 'desc': 'Tránsito restablecido.',                                'rank': 0},
 }
 
-# Notas del MOPC del 22 y 23/12/2026 que tratan cada corredor (mopc.gov.py).
+# Notas del MOPC del 22/12/2026 que tratan cada corredor (mopc.gov.py).
 ENLACES = {
     'D032': 'https://mopc.gov.py/habilitado-el-paso-auxiliar-sobre-el-arroyo-mboi-'
             'en-la-ruta-d032-liberacion-chore/',
     'PY05': 'https://mopc.gov.py/restablecida-la-conectividad-entre-cruce-bella-vista-'
             'yby-yau-sobre-la-ruta-py05/',
-    'PY08': 'https://mopc.gov.py/mopc-restablece-el-paso-vehicular-sobre-el-rio-jejui-'
-            'en-la-ruta-py08/',
     'PY22': 'https://mopc.gov.py/mopc-asiste-a-familias-afectadas-por-las-inundaciones-'
             'en-concepcion/',
 }
@@ -179,7 +176,7 @@ for i, c in enumerate(CORREDORES):
     c.setdefault('foto', '')     # URL de una foto del tramo
 
 payload = {
-    'actualizado': '2026-12-23',
+    'actualizado': '2026-12-22',
     'fechas': FECHAS,
     'estados': ESTADOS,
     'corredores': CORREDORES,

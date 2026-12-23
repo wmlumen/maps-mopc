@@ -21,7 +21,7 @@ window.APP = (function () {
     fecha: null,
     filtro: null,
     capas: { trazas: true, marcas: true, pasos: true, zonas: true, ciudades: true,
-             rotulos: true, rios: false, caminos: false },
+             rotulos: true },
     fondo: 'calle',           // calle | humanitario | satelital
     ocultos: {},
     ocultosPt: {}

@@ -1,18 +1,17 @@
 {
  "type": "FeatureCollection",
- "name": "Semáforo de corredores viales — 23/12",
+ "name": "Semáforo de corredores viales — 22/12",
  "features": [
   {
    "type": "Feature",
    "properties": {
     "nombre": "D032 – Liberación–Choré",
     "zona": "San Pedro",
-    "nota": "Camino auxiliar sobre el arroyo Mbói en uso.",
+    "nota": "Paso auxiliar habilitado hoy.",
     "longitud_km": 14.2,
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Habilitado",
-    "23/12": "Habilitado",
     "estado": "habilitado"
    },
    "geometry": {
@@ -88,12 +87,11 @@
    "properties": {
     "nombre": "D068 – San Antonio",
     "zona": "Central",
-    "nota": "Puente sobre el arroyo Guasú reparado y habilitado.",
+    "nota": "Puente Guasú totalmente habilitado.",
     "longitud_km": 30.2,
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Alto",
     "22/12": "Habilitado",
-    "23/12": "Habilitado",
     "estado": "habilitado"
    },
    "geometry": {
@@ -639,12 +637,11 @@
    "properties": {
     "nombre": "D068 – San Antonio",
     "zona": "Central",
-    "nota": "Puente sobre el arroyo Guasú reparado y habilitado.",
+    "nota": "Puente Guasú totalmente habilitado.",
     "longitud_km": 30.2,
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Alto",
     "22/12": "Habilitado",
-    "23/12": "Habilitado",
     "estado": "habilitado",
     "paso": "Puente sobre el arroyo Guasú",
     "situacion": "Puente reparado y habilitado"
@@ -662,13 +659,12 @@
    "properties": {
     "nombre": "PY08 – San Pedro",
     "zona": "San Pedro",
-    "nota": "Paso sobre el río Jejuí rehabilitado en condiciones provisorias.",
+    "nota": "Reparaciones avanzadas, próxima apertura.",
     "longitud_km": 174.1,
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Alto",
-    "23/12": "Precaución",
-    "estado": "precaucion"
+    "estado": "alto"
    },
    "geometry": {
     "type": "MultiLineString",
@@ -1747,12 +1743,11 @@
    "properties": {
     "nombre": "PY05 – Yby Yaú",
     "zona": "Concepción / Amambay",
-    "nota": "Paso auxiliar sobre el arroyo Ñe'ã: un carril alternado.",
+    "nota": "Avances en construcción de paso auxiliar.",
     "longitud_km": 109.5,
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Alto",
-    "23/12": "Alto",
     "estado": "alto"
    },
    "geometry": {
@@ -2297,7 +2292,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico"
    },
    "geometry": {
@@ -3538,7 +3532,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico"
    },
    "geometry": {
@@ -4920,12 +4913,11 @@
    "properties": {
     "nombre": "Puerto Falcón–Clorinda",
     "zona": "Pdte. Hayes / frontera AR",
-    "nota": "Cerrado desde el 21/12 a las 00:00, sin fecha de reapertura.",
+    "nota": "Continúa cerrado, sin fecha de reapertura.",
     "longitud_km": null,
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Puente Internacional San Ignacio de Loyola",
     "situacion": "Puesto cerrado"
@@ -4948,7 +4940,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Pilar – Puerto Cano / Puerto Bermejo",
     "situacion": "Clausurado temporalmente"
@@ -4971,7 +4962,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Alberdi – Puerto Formosa",
     "situacion": "Clausurado temporalmente"
@@ -4994,7 +4984,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Gral. Bruguez – Gral. Belgrano",
     "situacion": "Clausurado temporalmente"
@@ -5017,7 +5006,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Itá Enramada – Puerto Pilcomayo",
     "situacion": "Balsa o lancha suspendida"
@@ -5040,7 +5028,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Itá Corá – Puerto Itatí",
     "situacion": "Balsa o lancha suspendida"
@@ -5063,7 +5050,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Pdte. Franco – Puerto Iguazú",
     "situacion": "Balsa o lancha suspendida"
@@ -5086,7 +5072,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Bella Vista Sur – Corpus Christi",
     "situacion": "Balsa o lancha suspendida"
@@ -5109,7 +5094,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Puerto Triunfo – Puerto Rico",
     "situacion": "Balsa o lancha suspendida"
@@ -5132,7 +5116,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Capitán Meza – Jardín América",
     "situacion": "Balsa o lancha suspendida"
@@ -5155,7 +5138,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Mayor Otaño – Puerto Eldorado",
     "situacion": "Balsa o lancha suspendida"
@@ -5178,7 +5160,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Puerto Ape Aime – Montecarlo",
     "situacion": "Balsa o lancha suspendida"
@@ -5201,7 +5182,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Puerto 7 de Agosto – Puerto Piray",
     "situacion": "Balsa o lancha suspendida"
@@ -5224,7 +5204,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Nanawa – Clorinda",
     "situacion": "Opera con dificultades de acceso"
@@ -5247,7 +5226,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Paso de Patria – Paso de la Patria",
     "situacion": "Opera con dificultades de acceso"
@@ -5270,7 +5248,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Puerto Cerrito – Yahapé",
     "situacion": "Opera con dificultades de acceso"
@@ -5293,7 +5270,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Panchito López – Itá Ibaté",
     "situacion": "Opera con dificultades de acceso"
@@ -5316,7 +5292,6 @@
     "fuente": "Dirección de Planificación Vial — Gabinete del Viceministerio de Obras Públicas y Comunicaciones",
     "21/12": "Crítico",
     "22/12": "Crítico",
-    "23/12": "Crítico",
     "estado": "critico",
     "paso": "Encarnación – Posadas (desvío recomendado)",
     "situacion": "Desvío recomendado"
