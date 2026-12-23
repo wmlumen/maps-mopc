@@ -1309,13 +1309,6 @@ button.tj:hover { border-color: var(--ink-3); }
   color: var(--agua-txt);
 }
 
-.sim-rio {
-  width: 11px; height: 4px;
-  border-radius: 2px;
-  background: var(--agua);
-}
-
-.sim-cam { width: 11px; height: 2px; background: var(--vial); }
 
 .sim-ayu {
   width: 9px; height: 9px;
@@ -1415,11 +1408,8 @@ body.sobre-satelital .map-note {
 .fondo-grilla { grid-template-columns: repeat(3, 1fr); gap: 6px; }
 
 .mini--calle .mini-tierra       { fill: #f2efe9; stroke: #cfc9bd; }
-.mini--humanitario .mini-tierra { fill: #f7f3ea; stroke: #cbbfa4; }
 
 .mini-trama { fill: none; stroke-width: .9; stroke-opacity: .85; }
-.mini--calle .mini-trama        { stroke: #c9a68b; }
-.mini--humanitario .mini-trama  { stroke: #b06a3b; }
 
 .fondo-txt { font-size: 9px; }
 
@@ -1690,3 +1680,6 @@ body.sin-panel .map-wrap { border-right: 0; }
 
 /* el botón ocupa el rincón donde iban las tarjetas: se corren a la izquierda */
 body.sin-panel .map-wrap .tarjetas { right: 160px; }
+
+/* dos mapas base: Callejero y Satelital */
+.fondo-grilla { grid-template-columns: repeat(2, 1fr); gap: 7px; }

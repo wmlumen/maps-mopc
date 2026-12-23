@@ -326,15 +326,12 @@ window.MAPA = (function () {
     { k: 'pasos',    ico: 'sim-rombo', t: 'pasos' },
     { k: 'zonas',    ico: 'sim-zone', t: 'zonas' },
     { k: 'ciudades', ico: 'sim-city', t: 'ciudades' },
-    { k: 'rotulos',  ico: 'sim-rot',  t: 'nombres' },
-    { k: 'rios',     ico: 'sim-rio',  t: 'ríos' },
-    { k: 'caminos',  ico: 'sim-cam',  t: 'caminos' }
+    { k: 'rotulos',  ico: 'sim-rot',  t: 'nombres' }
   ];
 
   var FONDOS_UI = [
-    { k: 'calle',       t: 'Callejero' },
-    { k: 'humanitario', t: 'Humanitario' },
-    { k: 'satelital',   t: 'Satelital' }
+    { k: 'calle',     t: 'Callejero' },
+    { k: 'satelital', t: 'Satelital' }
   ];
 
   // --- miniaturas: cada fondo se muestra como un mapita del país ---
@@ -535,11 +532,6 @@ window.MAPA = (function () {
       url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       opc: { maxZoom: 18, attribution: 'OpenStreetMap' },
       cred: 'Mapa base: OpenStreetMap.'
-    },
-    humanitario: {
-      url: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',
-      opc: { maxZoom: 18, subdomains: 'ab', attribution: 'OpenStreetMap, HOT' },
-      cred: 'Mapa base: estilo humanitario de OpenStreetMap (HOT).'
     },
     satelital: {
       url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/' +

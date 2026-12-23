@@ -22,7 +22,7 @@ window.APP = (function () {
     filtro: null,
     capas: { trazas: true, marcas: true, pasos: true, zonas: true, ciudades: true,
              rotulos: true },
-    fondo: 'calle',           // calle | humanitario | satelital
+    fondo: 'calle',           // calle | satelital
     ocultos: {},
     ocultosPt: {}
   };
@@ -115,7 +115,7 @@ window.APP = (function () {
   // El fondo es un atajo: prende las capas de referencia que le corresponden.
   // Sólo dos fondos. Los ríos y los caminos son capas sueltas: se prenden
   // sobre cualquiera de los dos, así que el fondo no las toca.
-  var FONDOS = { calle: 1, humanitario: 1, satelital: 1 };
+  var FONDOS = { calle: 1, satelital: 1 };
 
   function setFondo(k) {
     if (!FONDOS[k]) return;
