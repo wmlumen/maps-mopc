@@ -41,7 +41,12 @@ La única dependencia externa es Leaflet, que se carga por CDN.
 ```
 python3 -I build_data.py     # arma data.js
 python3 -I export_kml.py     # arma el KML y el GeoJSON
+python3 -I sellar.py         # renueva el sello de versión de index.html
 ```
+
+`sellar.py` hay que correrlo antes de cada publicación: sin eso el navegador
+sigue mostrando el CSS y el JS viejos durante los minutos que GitHub Pages los
+deja en caché, y la página se ve a medias.
 
 `build_rios.py` y `build_caminos.py` rearman `fondos.js` a partir de descargas
 de Overpass; sólo hace falta correrlos si cambia la cartografía de base.
